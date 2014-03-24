@@ -1,0 +1,4 @@
+- Goals
+- How to Contribute
+- History
+- Contributors
