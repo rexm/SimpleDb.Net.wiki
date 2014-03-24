@@ -1,0 +1,16 @@
+SimpleDb.NET doesn't require any configuration. To begin using it, just call `SimpleDbContext.Create`:
+
+```C#
+using(var simpleDb = SimpleDbContext.Create("publicKey", "privateKey"))
+{
+  var items = from item in simpleDb.Domains["myDomain"].Items
+              where item["Status"] == "Hot" && item["LastUpdated"] > DateTime.Now.AddDays(-1)
+              orderby item => item["LastUpdated"] descending
+              select item;
+    
+  foreach(var item in items)
+  {
+    Console.WriteLine(item["MyOtherAttribute"]);
+  }
+}
+```
