@@ -1,5 +1,8 @@
 SimpleDb.Net is a .NET library that lets developers interact with Amazon SimpleDB like they would most any data store - via domain entities, sessions, and LINQ.
 
+>####[Amazon SimpleDB](http://aws.amazon.com/simpledb/)
+>Amazon SimpleDB is a highly available and flexible non-relational data store that offloads the work of database administration. Developers simply store and query data items via web services requests and Amazon SimpleDB does the rest.
+
 ##Quick Navigation
 
 | Quick Start   | Technical Docs   | About the Project   |
