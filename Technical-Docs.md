@@ -32,7 +32,7 @@ The Context has a `Domains` property which is a `ISimpleDbCollection`. It repres
 | Name | Description                           |
 | ---- | ------------------------------------- |
 | `Name` | Returns the name of the domain. |
-| `Items` | Returns an `IQueryable<ISimpleDbItem>` that represents the items in this domain. See Working with Items and Querying for more information. |
+| `Items` | Returns an `ISimpleDbItemsCollection` that represents all the items in the domain. See Working with Items and Querying for more information. |
 | `Delete()` | Deletes the domain from SimpleDB. |
 
 ###Working with Items
