@@ -40,4 +40,4 @@ The Context has a `Domains` property which is a `ISimpleDbCollection`. It repres
 ####Querying
 
 ###ISimpleDbService
-The `ISimpleDbService` interface represents to the API methods of SimpleDB. SimpleDb.Net includes one main implementation: `SimpleDbRestService`. This handles mapping abstract .NET objects to the REST format expected by SimpleDB. In the Unit Test project, there are also implementations that do not make actually HTTP calls.
+The `ISimpleDbService` interface represents to the API methods of SimpleDB. SimpleDb.Net includes one main implementation: `SimpleDbRestService`. This handles mapping abstract .NET objects to the REST format expected by SimpleDB. There are also unit test implementations that do not make physical HTTP calls.
