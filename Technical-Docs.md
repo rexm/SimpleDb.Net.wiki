@@ -9,7 +9,7 @@ A `SimpleDbContext` represents a single session of interacting with SimpleDB. It
 | Name | Description                           |
 | ---- | ------------------------------------- |
 | `Create(string privateKey, string publicKey)` | Uses the built-in, standard implementation of `ISimpleDbService` to make a REST call to AWS SimpleDB using the provided credentials |
-| `Create(ISimpleDbService service)` | Returns a context that will the provided `ISimpleDbService` as the connection mechanism to SimpleDB. |
+| `Create(ISimpleDbService service)` | Returns a context that will use the specified `ISimpleDbService` as the connection mechanism to SimpleDB. |
 
 A typical example:
 
