@@ -13,7 +13,7 @@ The goals of SimpleDB.Net are:
 ##How to Contribute
 First, open an issue.
 
-Before you submit a PR, make sure you've read the Coding Guidelines.
+Before you submit a PR, make sure you've read the [Coding Guidelines](https://github.com/rexm/SimpleDb.Net/wiki/About-the-Project#coding-guidelines).
 
 ###Coding Guidelines
 
