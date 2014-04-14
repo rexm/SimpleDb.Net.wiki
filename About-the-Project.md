@@ -4,7 +4,7 @@ The goals of SimpleDB.Net are:
 - Provide robust LINQ querying and session-based change tracking - similar to Entity Framework.
 - Good or better performance compared to rolling your own AWS REST calls from your app.
 - No dependencies on third-party libraries (including the AWS SDK).
-- Platform-independence: basically, run anywhere Mono can run. Currently, first-tier supported platforms are:
+- Platform-independence: basically, run anywhere Mono can run. SimpleDb is currently run & tested on:
   - Windows
   - OS X
   - Ubuntu
