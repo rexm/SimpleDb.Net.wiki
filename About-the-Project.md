@@ -11,7 +11,7 @@ The goals of SimpleDB.Net are:
 
 
 ##How to Contribute
-First, open an issue.
+First, [open an issue](https://github.com/rexm/SimpleDb.Net/issues/new). Someone may already be working on the thing you want to do, and you may be able to help get it done even faster!
 
 Before you submit a PR, make sure you've read the [Coding Guidelines](https://github.com/rexm/SimpleDb.Net/wiki/About-the-Project#coding-guidelines).
 
@@ -35,10 +35,14 @@ A few notes on coding styles:
 
 ####Public API Design Considerations
 The public API is very carefully curated. When adding anything new, start with the most limited access modifier - `private`, and promote as needed. But stop before making something `public`:
->`public` is a contract with everyone who will ever use this library, from now until the end of time. It is a promise that the routines will always work as expected.
+>`public` (and `protected`) is a contract with everyone who will ever use this library, from now until the end of time (or until we decide to break it). It is a promise that the routines will always work as expected.
 If we're not prepared to make that promise, it shouldn't be public.
 
 Of course, the public API should also be exclusively SimpleDB-centric.
+
+##Roadmap
+vNext:
+- First-class `async/await` and `Task<T>` support
 
 ##History
 SimpleDB.Net started in 2009 as a personal exercise by [@rexm](https://github.com/rexm) to learn how to build a LINQ-to-something provider. Amazon had just launched SimpleDB and it seemed like a natural fit.
