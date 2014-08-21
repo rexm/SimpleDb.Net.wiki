@@ -20,11 +20,11 @@ using(var simpleDb = SimpleDbContext.Create("publicKey", "privateKey"))
   var myFirstDomain = simpleDb.Domains.Add("MyFirstDomain");
 
   // Add some items to our domain
-  var myFirstItem = myFirstDomain.Items.Add("MyFirstItem", new Dictionary<string, SimpleDbAttributeValue> {
+  myFirstDomain.Items.Add("MyFirstItem", new Dictionary<string, SimpleDbAttributeValue> {
     { "ProductName", "Cheese" },
     { "Price", 3.45 }
   });
-  var mySecondItem = myFirstDomain.Items.Add("MySecondItem", new Dictionary<string, SimpleDbAttributeValue> {
+  myFirstDomain.Items.Add("MySecondItem", new Dictionary<string, SimpleDbAttributeValue> {
     { "ProductName", "Crackers" },
     { "Price", 1.99 }
   });
