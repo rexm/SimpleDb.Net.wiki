@@ -42,3 +42,5 @@ using(var simpleDb = SimpleDbContext.Create("publicKey", "privateKey"))
   myFirstDomain.Delete();
 }
 ```
+
+Check out the [Technical Docs](https://github.com/rexm/SimpleDb.Net/wiki/Technical-Docs) to get a complete API reference.
