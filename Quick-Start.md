@@ -15,14 +15,30 @@ SimpleDb.NET doesn't require any configuration. To begin using it, just call `Si
 ```C#
 using(var simpleDb = SimpleDbContext.Create("publicKey", "privateKey"))
 {
-  var items = from item in simpleDb.Domains["myDomain"].Items
-              where item["Status"] == "Hot" && item["LastUpdated"] > DateTime.Now.AddDays(-1)
-              orderby item => item["LastUpdated"] descending
+
+  // Create a Domain
+  var myFirstDomain = simpleDb.Domains.Add("MyFirstDomain");
+
+  // Add some items to our domain
+  var myFirstItem = myFirstDomain.Items.Add("MyFirstItem", new Dictionary<string, SimpleDbAttributeValue> {
+    { "ProductName", "Cheese" },
+    { "Price", 3.45 }
+  });
+  var mySecondItem = myFirstDomain.Items.Add("MySecondItem", new Dictionary<string, SimpleDbAttributeValue> {
+    { "ProductName", "Crackers" },
+    { "Price", 1.99 }
+  });
+
+  // Call Submit so our new items actually get sent and saved to AWS
+  simpleDb.SubmitChanges();
+
+  // Query our domain for items with a price higher than 2
+  var expensiveItems = from item in simpleDb.Domains["MyFirstDomain"].Items
+              where item["Price"] > 2
+              orderby item => item["Price"] descending
               select item;
     
-  foreach(var item in items)
-  {
-    Console.WriteLine(item["MyOtherAttribute"]);
-  }
+  // Delete everything to clean up
+  myFirstDomain.Delete();
 }
 ```
