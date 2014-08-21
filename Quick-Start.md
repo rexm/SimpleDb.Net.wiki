@@ -1,3 +1,15 @@
+## 1. Install SimpleDb.Net from NuGet
+
+    nuget install SimpleDb.NET
+
+## 2. Set up AWS
+
+If you don't already have an Amazon Web Services account, [sign up for free](https://aws.amazon.com).
+
+Get your public and private API keys - you need both for SimpleDB.Net to make the API calls. Be sure to keep them safe!
+
+## 3. Start working with your data!
+
 SimpleDb.NET doesn't require any configuration. To begin using it, just call `SimpleDbContext.Create`:
 
 ```C#
