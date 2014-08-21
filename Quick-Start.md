@@ -6,7 +6,7 @@
 
 If you don't already have an Amazon Web Services account, [sign up for free](https://aws.amazon.com).
 
-Get your public and private API keys - you need both for SimpleDB.Net to make the API calls. Be sure to keep them safe!
+[Get your public and private API keys](https://console.aws.amazon.com/iam/home?nc1=h_m_sc#security_credential) - you need both for SimpleDB.Net to make the API calls. Be sure to keep them safe!
 
 ## 3. Start working with your data!
 
