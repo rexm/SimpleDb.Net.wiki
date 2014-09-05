@@ -20,6 +20,12 @@ var myContext = SimpleDbContext.Create("publicKey", "privateKey");
 ####Thread Safety
 The `SimpleDbContext` is **not** thread-safe. It should not be used as a singleton or cached across sessions. However, keep in mind that it is trivial to create and dispose many contexts, so there is generally no performance concern with the number or frequency of contexts that are created and destroyed.
 
+####ISimpleDbDomain
+| Name | Description                           |
+| ---- | ------------------------------------- |
+| `Domains` | Returns the collection of domains for this SimpleDB context. See [Working with Domains](https://github.com/rexm/SimpleDb.Net/wiki/Technical-Docs#working-with-domains) for more information. |
+| `Statistics` | Returns an object that has statistics about SimpleDB usage for the context. See [Statistics](https://github.com/rexm/SimpleDb.Net/wiki/Technical-Docs#statistics) for more information.  |
+
 ###Working with Domains
 The Context has a `Domains` property which is a `ISimpleDbCollection`. It represents the set of domains that exist in SimpleDB. It is lazy-loaded; certain actions will trigger a full fetch of the entire list of domains.
 
@@ -44,3 +50,14 @@ The Context has a `Domains` property which is a `ISimpleDbCollection`. It repres
 
 ###ISimpleDbService
 The `ISimpleDbService` interface represents to the API methods of SimpleDB. SimpleDb.Net includes one main implementation: `SimpleDbRestService`. This handles mapping abstract .NET objects to the REST format expected by SimpleDB. There are also unit test implementations that do not make physical HTTP calls.
+
+###Statistics
+The Context has a `Statistics` property which is a `ISimpleDbStatistics`. It provides access to information about the usage of the SimpleDB service, such as total box usage. (This has a direct impact on how much AWS will bill for cloud usage. See [SimpleDB Pricing](http://aws.amazon.com/simpledb/pricing/) for more information.)
+
+####ISimpleDbStatistics
+| Name | Description                           |
+| ---- | ------------------------------------- |
+| `LastOperationUsage` | Gets the box usage for the most recently performed operation in the current context. |
+| `TotalOperationUsage` | Gets the total box usage for all operations performed in the current context. |
+| `LastOperationId` | Gets the ID of the most recently performed operation in the current context. |
+| `OperationCount` | Gets a count of SimpleDB operations performed in the current context. |
