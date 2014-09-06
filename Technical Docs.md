@@ -32,7 +32,7 @@ The Context has a `Domains` property which is a `ISimpleDbCollection`. It repres
 ####ISimpleDbDomainCollection
 | Name | Description                           |
 | ---- | ------------------------------------- |
-| `Count()` | Returns the number of domains. Triggers a full fetch of the domain list. |
+| `Count` | Returns the number of domains. Triggers a full fetch of the domain list. |
 | `Add(string name)` | Creates a domain with the specified name, and returns the `ISimpleDbDomain`. As with SimpleDB, calling this routine for a domain name that already exists will return that domain; it will not raise an exception or modify the existing domain. |
 | `HasDomain(string name)` | Returns whether a domain with the specified name exists. Triggers a full fetch of the domain list. |
 | `[string name]` | Returns an `ISimpleDbDomain` for the specified domain name. Note that if the domain does not exist, this will not raise an exception until an operation is attempted against the domain. |
