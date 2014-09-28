@@ -52,7 +52,7 @@ The Context has a `Domains` property which is a `ISimpleDbCollection`. It repres
 The `ISimpleDbService` interface represents to the API methods of SimpleDB. SimpleDb.Net includes one main implementation: `SimpleDbRestService`. This handles mapping abstract .NET objects to the REST format expected by SimpleDB. There are also unit test implementations that do not make physical HTTP calls.
 
 ###Statistics
-The Context has a `Statistics` property which is a `ISimpleDbStatistics`. It provides access to information about the usage of the SimpleDB service, such as total box usage. (This has a direct impact on how much AWS will bill for cloud usage. See [SimpleDB Pricing](http://aws.amazon.com/simpledb/pricing/) for more information.)
+The Context has a `Statistics` property of type `ISimpleDbStatistics`. It provides access to information about the current usage of the SimpleDB service, such as total box usage. (This has a direct impact on how much AWS will bill you for cloud usage. See [SimpleDB Pricing](http://aws.amazon.com/simpledb/pricing/) for more information.)
 
 ####ISimpleDbStatistics
 | Name | Description                           |
