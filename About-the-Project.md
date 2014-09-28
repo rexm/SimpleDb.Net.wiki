@@ -13,6 +13,7 @@ The goals of SimpleDB.Net are:
 ###Version 3 (Upcoming)
 - [ ] Full `async`/`await`/`Task<T>` support, alongside synchronous versions for backwards-compatibility
 - [ ] Conversion to/from any POCO to `ISimpleDbItem` based on property name-matching
+- [ ] `dynamic` support for attributes (e.g. `myItem.MyAttribute` as well as `myItem["MyAttribute"]`)
 
 We **totally accept pull requests**. Check out the (minimal!) [contribution guidelines](https://github.com/rexm/SimpleDb.Net/wiki/About-the-Project#how-to-contribute) to see how.
 
