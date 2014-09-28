@@ -2,13 +2,19 @@
 The goals of SimpleDB.Net are:
 - Surface 100% of SimpleDB's capabilities through an easy, "just works" .NET API - no falling back to "low-level" REST for some operations.
 - Provide robust LINQ querying and session-based change tracking - similar to Entity Framework.
-- Good or better performance compared to rolling your own AWS REST calls from your app.
-- No dependencies on third-party libraries (including the AWS SDK).
+- Good or better performance, compared to rolling your own AWS calls from your app.
+- Zero dependencies on third-party libraries (including the AWS SDK).
 - Platform-independence: basically, run anywhere Mono can run. SimpleDb is currently run & tested on:
   - Windows
   - OS X
   - Ubuntu
 
+##Roadmap
+###Version 3 (Upcoming)
+- [ ] Full `async`/`await`/`Task<T>` support, alongside synchronous versions for backwards-compatibility
+- [ ] Conversion to/from any POCO to `ISimpleDbItem` based on property name-matching
+
+We **totally accept pull requests**. Check out the (minimal!) [contribution guidelines](https://github.com/rexm/SimpleDb.Net/wiki/About-the-Project#how-to-contribute) to see how.
 
 ##How to Contribute
 First, [open an issue](https://github.com/rexm/SimpleDb.Net/issues/new). Someone may already be working on the thing you want to do, and you may be able to help get it done even faster!
@@ -31,18 +37,14 @@ When in doubt, follow the existing coding style. It might not be the best, but t
 A few notes on coding styles:
 - Spaces, not tabs (4 to be exact)
 - Unix line breaks (Visual Studio might complain; it'll survive ;) )
-- Long, fully descriptive names.
+- Long, fully descriptive names for variables, methods, etc.
 
 ####Public API Design Considerations
-The public API is very carefully curated. When adding anything new, start with the most limited access modifier - `private`, and promote as needed. But stop before making something `public`:
->`public` (and `protected`) is a contract with everyone who will ever use this library, from now until the end of time (or until we decide to break it). It is a promise that the routines will always work as expected.
+The public API is very carefully curated. When adding anything new, it should generally be `private` or `internal`. 
+>`public` (and `protected`) is a contract with every person who will ever use this library, from now until the end of time (or until we decide to break it). It is a promise that the routines will always work as expected.
 If we're not prepared to make that promise, it shouldn't be public.
 
-Of course, the public API should also be exclusively SimpleDB-centric.
-
-##Roadmap
-vNext:
-- First-class `async/await` and `Task<T>` support
+Of course, the public API should also be exclusively SimpleDB-centric. So don't expose utilities, supporting classes, etc.
 
 ##History
 SimpleDB.Net started in 2009 as a personal exercise by [@rexm](https://github.com/rexm) to learn how to build a LINQ-to-something provider. Amazon had just launched SimpleDB and it seemed like a natural fit.
